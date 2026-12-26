@@ -22,16 +22,16 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
       - name: Rename APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk brava-rcon-${{ github.run_number }}.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk darktower-rcon-${{ github.run_number }}.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: brava-rcon-apk
-          path: brava-rcon-*.apk
+          name: darktower-rcon-apk
+          path: darktower-rcon-*.apk
       - name: Publish release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Brava build ${{ github.run_number }}
+          name: DarkTower RCON build ${{ github.run_number }}
           body: Automatic build of the main branch. Install the APK on Android 8.0 or newer.
-          files: brava-rcon-*.apk
+          files: darktower-rcon-*.apk

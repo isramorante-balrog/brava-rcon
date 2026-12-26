@@ -68,8 +68,8 @@ class ServerWatchWorker(context: Context, params: WorkerParameters) : CoroutineW
                     server,
                     tr("${server.name} is down", "${server.name} está caído"),
                     tr(
-                        "No RCON answer for about 15 minutes. Open Brava to restart it from the hosting panel.",
-                        "Sin respuesta del RCON desde hace unos 15 minutos. Abre Brava para reiniciarlo desde el panel.",
+                        "No RCON answer for about 15 minutes. Open DarkTower RCON to restart it from the hosting panel.",
+                        "Sin respuesta del RCON desde hace unos 15 minutos. Abre DarkTower RCON para reiniciarlo desde el panel.",
                     ),
                 )
             }

@@ -44,7 +44,7 @@ class MainActivity : FragmentActivity() {
             },
         )
         val info = BiometricPrompt.PromptInfo.Builder()
-            .setTitle("Brava RCON")
+            .setTitle("DarkTower RCON")
             .setSubtitle(tr("Unlock to manage your servers", "Desbloquea para administrar tus servidores"))
             .setAllowedAuthenticators(authenticators)
             .build()

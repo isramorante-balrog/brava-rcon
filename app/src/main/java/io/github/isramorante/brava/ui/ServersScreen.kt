@@ -44,7 +44,7 @@ fun ServersScreen(vm: AppViewModel, canLock: () -> Boolean) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        Header("Brava RCON")
+        Header("DarkTower RCON")
         Column(
             Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),

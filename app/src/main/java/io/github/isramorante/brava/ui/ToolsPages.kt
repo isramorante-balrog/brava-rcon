@@ -253,8 +253,8 @@ fun AlertsPage(vm: AppViewModel, onBack: () -> Unit) {
             Toggle(
                 tr("Warn me if the server goes down", "Avisarme si el servidor se cae"),
                 tr(
-                    "The phone checks the server every 15 minutes, even with Brava closed, and warns after two failed checks. Works without the plugin.",
-                    "El teléfono revisa el servidor cada 15 minutos, aunque Brava esté cerrada, y avisa tras dos revisiones fallidas. Funciona sin el plugin.",
+                    "The phone checks the server every 15 minutes, even with the app closed, and warns after two failed checks. Works without the plugin.",
+                    "El teléfono revisa el servidor cada 15 minutos, aunque la app esté cerrada, y avisa tras dos revisiones fallidas. Funciona sin el plugin.",
                 ),
                 watching,
             ) {
@@ -275,8 +275,8 @@ fun AlertsPage(vm: AppViewModel, onBack: () -> Unit) {
                 Text(
                     if (vm.companionState == "loading") tr("Checking the server…", "Revisando el servidor…")
                     else tr(
-                        "The BravaCompanion plugin is not installed on this server. Copy BravaCompanion.cs from the server-plugin folder of the Brava repository into carbon/plugins (or oxide/plugins), then come back here.",
-                        "El plugin BravaCompanion no está instalado en este servidor. Copia BravaCompanion.cs de la carpeta server-plugin del repositorio de Brava a carbon/plugins (u oxide/plugins) y vuelve aquí.",
+                        "The BravaCompanion plugin is not installed on this server. Copy BravaCompanion.cs from the server-plugin folder of the DarkTower RCON repository into carbon/plugins (or oxide/plugins), then come back here.",
+                        "El plugin BravaCompanion no está instalado en este servidor. Copia BravaCompanion.cs de la carpeta server-plugin del repositorio de DarkTower RCON a carbon/plugins (u oxide/plugins) y vuelve aquí.",
                     ),
                     color = C.soft,
                 )
