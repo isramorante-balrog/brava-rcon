@@ -75,7 +75,7 @@ fun MoreScreen(vm: AppViewModel) {
                 Label(tr("App version", "Versión de la app"), Modifier.padding(top = 8.dp))
                 UpdateRow(vm)
                 Text(
-                    "Brava - Complete Rust RCON · GPL-3.0\n" + tr(
+                    "DarkTower RCON · GPL-3.0\n" + tr(
                         "Not affiliated with Facepunch Studios.",
                         "Sin relación con Facepunch Studios.",
                     ),

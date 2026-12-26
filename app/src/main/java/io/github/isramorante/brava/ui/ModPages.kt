@@ -78,8 +78,8 @@ fun CompanionMissing(vm: AppViewModel) {
     Text(
         if (vm.companionState == "loading") tr("Checking the server…", "Revisando el servidor…")
         else tr(
-            "This needs the BravaCompanion plugin on the server. Copy BravaCompanion.cs from the server-plugin folder of the Brava repository into carbon/plugins (or oxide/plugins), then come back.",
-            "Esto necesita el plugin BravaCompanion en el servidor. Copia BravaCompanion.cs de la carpeta server-plugin del repositorio de Brava a carbon/plugins (u oxide/plugins) y vuelve aquí.",
+            "This needs the BravaCompanion plugin on the server. Copy BravaCompanion.cs from the server-plugin folder of the DarkTower RCON repository into carbon/plugins (or oxide/plugins), then come back.",
+            "Esto necesita el plugin BravaCompanion en el servidor. Copia BravaCompanion.cs de la carpeta server-plugin del repositorio de DarkTower RCON a carbon/plugins (u oxide/plugins) y vuelve aquí.",
         ),
         color = C.soft,
     )

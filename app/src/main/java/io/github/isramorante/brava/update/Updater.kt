@@ -47,7 +47,7 @@ class Updater(private val context: Context) {
                     ?.firstOrNull { it["name"]?.jsonPrimitive?.content?.endsWith(".apk") == true }
                     ?: return@mapNotNull null
                 val url = asset["browser_download_url"]?.jsonPrimitive?.content ?: return@mapNotNull null
-                if (!url.startsWith(DOWNLOADS)) return@mapNotNull null
+                if (DOWNLOADS.none { url.startsWith(it) }) return@mapNotNull null
                 Release(build, url, asset["size"]?.jsonPrimitive?.long ?: 0L)
             }.maxByOrNull { it.build }
         }
@@ -57,7 +57,7 @@ class Updater(private val context: Context) {
         val dir = File(context.cacheDir, "updates")
         dir.deleteRecursively()
         dir.mkdirs()
-        val file = File(dir, "brava-rcon-${release.build}.apk")
+        val file = File(dir, "darktower-rcon-${release.build}.apk")
         http.newCall(Request.Builder().url(release.url).build()).execute().use { response ->
             if (!response.isSuccessful) throw IOException("Download HTTP ${response.code}")
             val body = response.body ?: throw IOException("Empty download")
@@ -79,7 +79,7 @@ class Updater(private val context: Context) {
         val info = context.packageManager.getPackageArchiveInfo(file.path, 0)
         if (info == null || info.packageName != context.packageName) {
             file.delete()
-            throw IOException("The downloaded file is not a Brava build")
+            throw IOException("The downloaded file is not a DarkTower RCON build")
         }
         file
     }
@@ -93,7 +93,9 @@ class Updater(private val context: Context) {
     }
 
     companion object {
+        // The first name of the repository. GitHub sends it to the current one, but the files come with the current name.
         private const val RELEASES = "https://api.github.com/repos/isramorante-balrog/brava-rcon/releases?per_page=30"
-        private const val DOWNLOADS = "https://github.com/isramorante-balrog/brava-rcon/releases/download/"
+        private val DOWNLOADS = listOf("brava-rcon", "DarkTower-RCON")
+            .map { "https://github.com/isramorante-balrog/$it/releases/download/" }
     }
 }

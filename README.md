@@ -1,9 +1,12 @@
-# Brava - Complete Rust RCON
+# DarkTower RCON
 
 An open-source Android admin panel for Rust game servers. It connects over WebRCON, so you can
 run your server from your phone without logging into the game.
 
 Not affiliated with or endorsed by Facepunch Studios. "Rust" is a trademark of Facepunch Studios.
+
+It was called Brava until build 7. The companion plugin and its commands keep that name (`BravaCompanion`, `brava.*`),
+so servers that already have it need no change.
 
 ## What it does today
 

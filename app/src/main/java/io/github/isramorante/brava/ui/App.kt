@@ -49,7 +49,7 @@ fun BravaApp(vm: AppViewModel, unlock: () -> Unit, canLock: () -> Boolean) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
             ) {
-                Title("Brava RCON")
+                Title("DarkTower RCON")
                 Text(tr("Locked", "Bloqueado"), color = C.mute)
                 BravaButton(tr("Unlock", "Desbloquear"), unlock, kind = Kind.Go)
             }
